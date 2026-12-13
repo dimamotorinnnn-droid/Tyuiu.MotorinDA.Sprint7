@@ -2,40 +2,59 @@ namespace Tyuiu.MotorinDA.Sprint7.Project.V4;
 
 partial class FormLibrary_MDA
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
+    private ToolStrip toolStripCatalog_MDA;
+    private ToolStripButton toolStripButtonOpenBooks_MDA;
+    private ToolStripButton toolStripButtonSaveBooks_MDA;
+    private DataGridView dataGridViewBooks_MDA;
 
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    protected override void Dispose(bool disposing)
-    {
-        if (disposing && (components != null))
-        {
-            components.Dispose();
-        }
-        base.Dispose(disposing);
-    }
-
-    #region Windows Form Designer generated code
-
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(800, 450);
-        this.Name = "FormLibrary_MDA";
-        this.Text = "Библиотека";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.MinimumSize = new System.Drawing.Size(560, 360);
-    }
+        toolStripCatalog_MDA = new ToolStrip();
+        toolStripButtonOpenBooks_MDA = new ToolStripButton();
+        toolStripButtonSaveBooks_MDA = new ToolStripButton();
+        dataGridViewBooks_MDA = new DataGridView();
+        toolStripCatalog_MDA.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
+        SuspendLayout();
 
-    #endregion
+        toolStripCatalog_MDA.Name = "toolStripCatalog_MDA";
+        toolStripCatalog_MDA.GripStyle = ToolStripGripStyle.Hidden;
+        toolStripCatalog_MDA.Dock = DockStyle.Top;
+        toolStripCatalog_MDA.Items.AddRange([toolStripButtonOpenBooks_MDA, toolStripButtonSaveBooks_MDA]);
+
+        toolStripButtonOpenBooks_MDA.Name = "toolStripButtonOpenBooks_MDA";
+        toolStripButtonOpenBooks_MDA.Text = "Открыть CSV";
+        toolStripButtonOpenBooks_MDA.ToolTipText = "Загрузить каталог книг из CSV";
+        toolStripButtonOpenBooks_MDA.Click += OpenBooks_Click;
+
+        toolStripButtonSaveBooks_MDA.Name = "toolStripButtonSaveBooks_MDA";
+        toolStripButtonSaveBooks_MDA.Text = "Сохранить CSV";
+        toolStripButtonSaveBooks_MDA.ToolTipText = "Сохранить открытый каталог в CSV";
+        toolStripButtonSaveBooks_MDA.Enabled = false;
+        toolStripButtonSaveBooks_MDA.Click += SaveBooks_Click;
+
+        dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
+        dataGridViewBooks_MDA.AccessibleName = "Каталог книг";
+        dataGridViewBooks_MDA.AllowUserToAddRows = false;
+        dataGridViewBooks_MDA.AllowUserToDeleteRows = false;
+        dataGridViewBooks_MDA.AutoGenerateColumns = false;
+        dataGridViewBooks_MDA.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dataGridViewBooks_MDA.Dock = DockStyle.Fill;
+        dataGridViewBooks_MDA.ReadOnly = true;
+        dataGridViewBooks_MDA.RowHeadersVisible = false;
+
+        AutoScaleMode = AutoScaleMode.Font;
+        ClientSize = new Size(800, 450);
+        Name = "FormLibrary_MDA";
+        Text = "Библиотека";
+        StartPosition = FormStartPosition.CenterScreen;
+        MinimumSize = new Size(560, 360);
+        Controls.Add(dataGridViewBooks_MDA);
+        Controls.Add(toolStripCatalog_MDA);
+        toolStripCatalog_MDA.ResumeLayout(false);
+        toolStripCatalog_MDA.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).EndInit();
+        ResumeLayout(false);
+        PerformLayout();
+    }
 }
