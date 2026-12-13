@@ -5,6 +5,8 @@ partial class FormLibrary_MDA
     private ToolStrip toolStripCatalog_MDA;
     private ToolStripButton toolStripButtonOpenBooks_MDA;
     private ToolStripButton toolStripButtonSaveBooks_MDA;
+    private ToolStripLabel toolStripLabelSearchBooks_MDA;
+    private ToolStripTextBox toolStripTextBoxSearchBooks_MDA;
     private DataGridView dataGridViewBooks_MDA;
 
     private void InitializeComponent()
@@ -12,6 +14,8 @@ partial class FormLibrary_MDA
         toolStripCatalog_MDA = new ToolStrip();
         toolStripButtonOpenBooks_MDA = new ToolStripButton();
         toolStripButtonSaveBooks_MDA = new ToolStripButton();
+        toolStripLabelSearchBooks_MDA = new ToolStripLabel();
+        toolStripTextBoxSearchBooks_MDA = new ToolStripTextBox();
         dataGridViewBooks_MDA = new DataGridView();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
@@ -20,7 +24,11 @@ partial class FormLibrary_MDA
         toolStripCatalog_MDA.Name = "toolStripCatalog_MDA";
         toolStripCatalog_MDA.GripStyle = ToolStripGripStyle.Hidden;
         toolStripCatalog_MDA.Dock = DockStyle.Top;
-        toolStripCatalog_MDA.Items.AddRange([toolStripButtonOpenBooks_MDA, toolStripButtonSaveBooks_MDA]);
+        toolStripCatalog_MDA.Items.AddRange([
+            toolStripButtonOpenBooks_MDA,
+            toolStripButtonSaveBooks_MDA,
+            toolStripLabelSearchBooks_MDA,
+            toolStripTextBoxSearchBooks_MDA]);
 
         toolStripButtonOpenBooks_MDA.Name = "toolStripButtonOpenBooks_MDA";
         toolStripButtonOpenBooks_MDA.Text = "Открыть CSV";
@@ -32,6 +40,16 @@ partial class FormLibrary_MDA
         toolStripButtonSaveBooks_MDA.ToolTipText = "Сохранить открытый каталог в CSV";
         toolStripButtonSaveBooks_MDA.Enabled = false;
         toolStripButtonSaveBooks_MDA.Click += SaveBooks_Click;
+
+        toolStripLabelSearchBooks_MDA.Name = "toolStripLabelSearchBooks_MDA";
+        toolStripLabelSearchBooks_MDA.Text = "Поиск";
+
+        toolStripTextBoxSearchBooks_MDA.Name = "toolStripTextBoxSearchBooks_MDA";
+        toolStripTextBoxSearchBooks_MDA.AccessibleName = "Поиск по названию или автору";
+        toolStripTextBoxSearchBooks_MDA.ToolTipText = "Введите название книги или имя автора";
+        toolStripTextBoxSearchBooks_MDA.AutoSize = false;
+        toolStripTextBoxSearchBooks_MDA.Width = 180;
+        toolStripTextBoxSearchBooks_MDA.TextChanged += SearchBooks_TextChanged;
 
         dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
         dataGridViewBooks_MDA.AccessibleName = "Каталог книг";

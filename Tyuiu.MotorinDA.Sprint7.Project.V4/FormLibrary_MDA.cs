@@ -40,6 +40,21 @@ public partial class FormLibrary_MDA : Form
         };
     }
 
+    private void SearchBooks_TextChanged(object? sender, EventArgs e)
+    {
+        ApplyBookSearch();
+    }
+
+    private void ApplyBookSearch()
+    {
+        string query = toolStripTextBoxSearchBooks_MDA.Text.Trim();
+        dataGridViewBooks_MDA.DataSource = query.Length == 0
+            ? books
+            : books.Where(book =>
+                book.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
+                book.Author.Contains(query, StringComparison.CurrentCultureIgnoreCase)).ToList();
+    }
+
     private void OpenBooks_Click(object? sender, EventArgs e)
     {
         using var openFileDialogBooks_MDA = new OpenFileDialog
@@ -56,7 +71,7 @@ public partial class FormLibrary_MDA : Form
         try
         {
             books = BookCsvStore.Load(openFileDialogBooks_MDA.FileName);
-            dataGridViewBooks_MDA.DataSource = books;
+            ApplyBookSearch();
             toolStripButtonSaveBooks_MDA.Enabled = true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
