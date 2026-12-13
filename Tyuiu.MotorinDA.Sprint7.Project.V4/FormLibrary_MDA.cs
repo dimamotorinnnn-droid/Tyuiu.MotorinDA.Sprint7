@@ -6,6 +6,8 @@ public partial class FormLibrary_MDA : Form
 {
     private const string CsvFilter = "Файлы CSV (*.csv)|*.csv";
     private List<Book> books = [];
+    private DataGridViewColumn? sortedColumn;
+    private SortOrder sortOrder;
 
     public FormLibrary_MDA()
     {
@@ -21,10 +23,12 @@ public partial class FormLibrary_MDA : Form
                 Name = "columnNewEdition_MDA",
                 DataPropertyName = nameof(Book.IsNewEdition),
                 HeaderText = "Новое издание",
+                SortMode = DataGridViewColumnSortMode.Programmatic,
                 FillWeight = 85
             },
             CreateBookColumn(nameof(Book.Annotation), "Аннотация", 150));
         dataGridViewBooks_MDA.DataSource = books;
+        dataGridViewBooks_MDA.ColumnHeaderMouseClick += SortBooks_ColumnHeaderMouseClick;
     }
 
     private static DataGridViewTextBoxColumn CreateBookColumn(
@@ -36,23 +40,71 @@ public partial class FormLibrary_MDA : Form
             DataPropertyName = property,
             HeaderText = title,
             FillWeight = weight,
+            SortMode = DataGridViewColumnSortMode.Programmatic,
             DefaultCellStyle = new DataGridViewCellStyle { Format = format ?? string.Empty }
         };
     }
 
     private void SearchBooks_TextChanged(object? sender, EventArgs e)
     {
-        ApplyBookSearch();
+        RefreshBookGrid();
     }
 
-    private void ApplyBookSearch()
+    private void RefreshBookGrid()
     {
         string query = toolStripTextBoxSearchBooks_MDA.Text.Trim();
-        dataGridViewBooks_MDA.DataSource = query.Length == 0
-            ? books
-            : books.Where(book =>
+        IEnumerable<Book> visibleBooks = books;
+        if (query.Length > 0)
+        {
+            visibleBooks = visibleBooks.Where(book =>
                 book.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
-                book.Author.Contains(query, StringComparison.CurrentCultureIgnoreCase)).ToList();
+                book.Author.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        if (sortedColumn is { } column)
+        {
+            Func<Book, IComparable> sortKey = column.DataPropertyName switch
+            {
+                nameof(Book.Id) => book => book.Id,
+                nameof(Book.Author) => book => book.Author,
+                nameof(Book.Title) => book => book.Title,
+                nameof(Book.PublicationYear) => book => book.PublicationYear,
+                nameof(Book.Price) => book => book.Price,
+                nameof(Book.IsNewEdition) => book => book.IsNewEdition,
+                nameof(Book.Annotation) => book => book.Annotation,
+                _ => throw new InvalidOperationException("Неизвестный столбец каталога.")
+            };
+
+            visibleBooks = sortOrder == SortOrder.Ascending
+                ? visibleBooks.OrderBy(sortKey)
+                : visibleBooks.OrderByDescending(sortKey);
+        }
+
+        dataGridViewBooks_MDA.DataSource = visibleBooks as List<Book> ?? visibleBooks.ToList();
+        if (sortedColumn is not null)
+        {
+            sortedColumn.HeaderCell.SortGlyphDirection = sortOrder;
+        }
+    }
+
+    private void SortBooks_ColumnHeaderMouseClick(object? sender, DataGridViewCellMouseEventArgs e)
+    {
+        if (e.Button != MouseButtons.Left || e.ColumnIndex < 0)
+        {
+            return;
+        }
+
+        DataGridViewColumn column = dataGridViewBooks_MDA.Columns[e.ColumnIndex];
+        if (sortedColumn is not null && sortedColumn != column)
+        {
+            sortedColumn.HeaderCell.SortGlyphDirection = SortOrder.None;
+        }
+
+        sortOrder = sortedColumn == column && sortOrder == SortOrder.Ascending
+            ? SortOrder.Descending
+            : SortOrder.Ascending;
+        sortedColumn = column;
+        RefreshBookGrid();
     }
 
     private void OpenBooks_Click(object? sender, EventArgs e)
@@ -71,7 +123,7 @@ public partial class FormLibrary_MDA : Form
         try
         {
             books = BookCsvStore.Load(openFileDialogBooks_MDA.FileName);
-            ApplyBookSearch();
+            RefreshBookGrid();
             toolStripButtonSaveBooks_MDA.Enabled = true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
