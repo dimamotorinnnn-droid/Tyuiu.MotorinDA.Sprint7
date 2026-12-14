@@ -7,6 +7,7 @@ partial class FormLibrary_MDA
     private ToolStripButton toolStripButtonSaveBooks_MDA;
     private ToolStripLabel toolStripLabelSearchBooks_MDA;
     private ToolStripTextBox toolStripTextBoxSearchBooks_MDA;
+    private ToolStripButton toolStripButtonNewEditionsOnly_MDA;
     private DataGridView dataGridViewBooks_MDA;
 
     private void InitializeComponent()
@@ -16,6 +17,7 @@ partial class FormLibrary_MDA
         toolStripButtonSaveBooks_MDA = new ToolStripButton();
         toolStripLabelSearchBooks_MDA = new ToolStripLabel();
         toolStripTextBoxSearchBooks_MDA = new ToolStripTextBox();
+        toolStripButtonNewEditionsOnly_MDA = new ToolStripButton();
         dataGridViewBooks_MDA = new DataGridView();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
@@ -28,7 +30,8 @@ partial class FormLibrary_MDA
             toolStripButtonOpenBooks_MDA,
             toolStripButtonSaveBooks_MDA,
             toolStripLabelSearchBooks_MDA,
-            toolStripTextBoxSearchBooks_MDA]);
+            toolStripTextBoxSearchBooks_MDA,
+            toolStripButtonNewEditionsOnly_MDA]);
 
         toolStripButtonOpenBooks_MDA.Name = "toolStripButtonOpenBooks_MDA";
         toolStripButtonOpenBooks_MDA.Text = "Открыть CSV";
@@ -49,7 +52,12 @@ partial class FormLibrary_MDA
         toolStripTextBoxSearchBooks_MDA.ToolTipText = "Введите название книги или имя автора";
         toolStripTextBoxSearchBooks_MDA.AutoSize = false;
         toolStripTextBoxSearchBooks_MDA.Width = 180;
-        toolStripTextBoxSearchBooks_MDA.TextChanged += SearchBooks_TextChanged;
+        toolStripTextBoxSearchBooks_MDA.TextChanged += BookViewOptions_Changed;
+
+        toolStripButtonNewEditionsOnly_MDA.Name = "toolStripButtonNewEditionsOnly_MDA";
+        toolStripButtonNewEditionsOnly_MDA.Text = "Только новые издания";
+        toolStripButtonNewEditionsOnly_MDA.CheckOnClick = true;
+        toolStripButtonNewEditionsOnly_MDA.CheckedChanged += BookViewOptions_Changed;
 
         dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
         dataGridViewBooks_MDA.AccessibleName = "Каталог книг";

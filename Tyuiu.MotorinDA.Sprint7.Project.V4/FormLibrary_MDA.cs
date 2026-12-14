@@ -45,7 +45,7 @@ public partial class FormLibrary_MDA : Form
         };
     }
 
-    private void SearchBooks_TextChanged(object? sender, EventArgs e)
+    private void BookViewOptions_Changed(object? sender, EventArgs e)
     {
         RefreshBookGrid();
     }
@@ -59,6 +59,11 @@ public partial class FormLibrary_MDA : Form
             visibleBooks = visibleBooks.Where(book =>
                 book.Title.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
                 book.Author.Contains(query, StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        if (toolStripButtonNewEditionsOnly_MDA.Checked)
+        {
+            visibleBooks = visibleBooks.Where(book => book.IsNewEdition);
         }
 
         if (sortedColumn is { } column)
