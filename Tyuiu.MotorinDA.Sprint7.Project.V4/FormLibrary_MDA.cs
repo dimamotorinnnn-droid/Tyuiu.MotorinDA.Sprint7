@@ -8,6 +8,7 @@ public partial class FormLibrary_MDA : Form
     private List<Book> books = [];
     private DataGridViewColumn? sortedColumn;
     private SortOrder sortOrder;
+    private bool hasUnsavedChanges;
 
     public FormLibrary_MDA()
     {
@@ -85,7 +86,7 @@ public partial class FormLibrary_MDA : Form
                 : visibleBooks.OrderByDescending(sortKey);
         }
 
-        dataGridViewBooks_MDA.DataSource = visibleBooks as List<Book> ?? visibleBooks.ToList();
+        dataGridViewBooks_MDA.DataSource = visibleBooks.ToList();
         if (sortedColumn is not null)
         {
             sortedColumn.HeaderCell.SortGlyphDirection = sortOrder;
@@ -112,8 +113,71 @@ public partial class FormLibrary_MDA : Form
         RefreshBookGrid();
     }
 
+    private void AddBook_Click(object? sender, EventArgs e)
+    {
+        var usedIds = books.Select(book => book.Id).ToHashSet();
+        int id = 1;
+        while (usedIds.Contains(id))
+        {
+            id++;
+        }
+
+        using var formBookEditor_MDA = new FormBookEditor_MDA(new Book(id, "", "", DateTime.Today.Year, 0m, false, ""), isNew: true);
+        if (formBookEditor_MDA.ShowDialog(this) == DialogResult.OK && formBookEditor_MDA.Result is { } book)
+        {
+            books.Add(book);
+            hasUnsavedChanges = true;
+            RefreshBookGrid();
+            toolStripButtonSaveBooks_MDA.Enabled = true;
+        }
+    }
+
+    private void EditBook_Click(object? sender, EventArgs e)
+    {
+        if (dataGridViewBooks_MDA.CurrentRow?.DataBoundItem is not Book current)
+        {
+            return;
+        }
+
+        int index = books.FindIndex(book => ReferenceEquals(book, current));
+        using var formBookEditor_MDA = new FormBookEditor_MDA(current, isNew: false);
+        if (formBookEditor_MDA.ShowDialog(this) == DialogResult.OK && formBookEditor_MDA.Result is { } book)
+        {
+            books[index] = book;
+            hasUnsavedChanges = true;
+            RefreshBookGrid();
+        }
+    }
+
+    private void BookActions_DropDownOpening(object? sender, EventArgs e)
+    {
+        toolStripMenuItemEditBook_MDA.Enabled = dataGridViewBooks_MDA.CurrentRow?.DataBoundItem is Book;
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        if (hasUnsavedChanges && e.CloseReason == CloseReason.UserClosing && !ConfirmDiscardChanges())
+        {
+            e.Cancel = true;
+        }
+
+        base.OnFormClosing(e);
+    }
+
+    private bool ConfirmDiscardChanges()
+    {
+        return MessageBox.Show(this, "В каталоге есть несохранённые изменения. Продолжить без сохранения?",
+            "Несохранённые изменения", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
+            == DialogResult.Yes;
+    }
+
     private void OpenBooks_Click(object? sender, EventArgs e)
     {
+        if (hasUnsavedChanges && !ConfirmDiscardChanges())
+        {
+            return;
+        }
+
         using var openFileDialogBooks_MDA = new OpenFileDialog
         {
             Filter = CsvFilter,
@@ -128,6 +192,7 @@ public partial class FormLibrary_MDA : Form
         try
         {
             books = BookCsvStore.Load(openFileDialogBooks_MDA.FileName);
+            hasUnsavedChanges = false;
             RefreshBookGrid();
             toolStripButtonSaveBooks_MDA.Enabled = true;
         }
@@ -156,6 +221,7 @@ public partial class FormLibrary_MDA : Form
         try
         {
             BookCsvStore.Save(saveFileDialogBooks_MDA.FileName, books);
+            hasUnsavedChanges = false;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {

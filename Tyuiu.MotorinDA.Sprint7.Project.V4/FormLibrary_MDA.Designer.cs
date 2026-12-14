@@ -8,6 +8,9 @@ partial class FormLibrary_MDA
     private ToolStripLabel toolStripLabelSearchBooks_MDA;
     private ToolStripTextBox toolStripTextBoxSearchBooks_MDA;
     private ToolStripButton toolStripButtonNewEditionsOnly_MDA;
+    private ToolStripDropDownButton toolStripDropDownButtonBooks_MDA;
+    private ToolStripMenuItem toolStripMenuItemAddBook_MDA;
+    private ToolStripMenuItem toolStripMenuItemEditBook_MDA;
     private DataGridView dataGridViewBooks_MDA;
 
     private void InitializeComponent()
@@ -18,6 +21,9 @@ partial class FormLibrary_MDA
         toolStripLabelSearchBooks_MDA = new ToolStripLabel();
         toolStripTextBoxSearchBooks_MDA = new ToolStripTextBox();
         toolStripButtonNewEditionsOnly_MDA = new ToolStripButton();
+        toolStripDropDownButtonBooks_MDA = new ToolStripDropDownButton();
+        toolStripMenuItemAddBook_MDA = new ToolStripMenuItem();
+        toolStripMenuItemEditBook_MDA = new ToolStripMenuItem();
         dataGridViewBooks_MDA = new DataGridView();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
@@ -29,6 +35,7 @@ partial class FormLibrary_MDA
         toolStripCatalog_MDA.Items.AddRange([
             toolStripButtonOpenBooks_MDA,
             toolStripButtonSaveBooks_MDA,
+            toolStripDropDownButtonBooks_MDA,
             toolStripLabelSearchBooks_MDA,
             toolStripTextBoxSearchBooks_MDA,
             toolStripButtonNewEditionsOnly_MDA]);
@@ -59,6 +66,21 @@ partial class FormLibrary_MDA
         toolStripButtonNewEditionsOnly_MDA.CheckOnClick = true;
         toolStripButtonNewEditionsOnly_MDA.CheckedChanged += BookViewOptions_Changed;
 
+        toolStripDropDownButtonBooks_MDA.Name = "toolStripDropDownButtonBooks_MDA";
+        toolStripDropDownButtonBooks_MDA.Text = "Книги";
+        toolStripDropDownButtonBooks_MDA.ToolTipText = "Добавить или изменить книгу";
+        toolStripDropDownButtonBooks_MDA.DropDownItems.AddRange([
+            toolStripMenuItemAddBook_MDA, toolStripMenuItemEditBook_MDA]);
+        toolStripDropDownButtonBooks_MDA.DropDownOpening += BookActions_DropDownOpening;
+
+        toolStripMenuItemAddBook_MDA.Name = "toolStripMenuItemAddBook_MDA";
+        toolStripMenuItemAddBook_MDA.Text = "Добавить";
+        toolStripMenuItemAddBook_MDA.Click += AddBook_Click;
+
+        toolStripMenuItemEditBook_MDA.Name = "toolStripMenuItemEditBook_MDA";
+        toolStripMenuItemEditBook_MDA.Text = "Редактировать";
+        toolStripMenuItemEditBook_MDA.Click += EditBook_Click;
+
         dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
         dataGridViewBooks_MDA.AccessibleName = "Каталог книг";
         dataGridViewBooks_MDA.AllowUserToAddRows = false;
@@ -68,6 +90,8 @@ partial class FormLibrary_MDA
         dataGridViewBooks_MDA.Dock = DockStyle.Fill;
         dataGridViewBooks_MDA.ReadOnly = true;
         dataGridViewBooks_MDA.RowHeadersVisible = false;
+        dataGridViewBooks_MDA.MultiSelect = false;
+        dataGridViewBooks_MDA.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
