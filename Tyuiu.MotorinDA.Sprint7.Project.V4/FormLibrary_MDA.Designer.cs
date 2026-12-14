@@ -11,6 +11,8 @@ partial class FormLibrary_MDA
     private ToolStripDropDownButton toolStripDropDownButtonBooks_MDA;
     private ToolStripMenuItem toolStripMenuItemAddBook_MDA;
     private ToolStripMenuItem toolStripMenuItemEditBook_MDA;
+    private ToolStripSeparator toolStripSeparatorBookActions_MDA;
+    private ToolStripMenuItem toolStripMenuItemBookStatistics_MDA;
     private DataGridView dataGridViewBooks_MDA;
 
     private void InitializeComponent()
@@ -24,6 +26,8 @@ partial class FormLibrary_MDA
         toolStripDropDownButtonBooks_MDA = new ToolStripDropDownButton();
         toolStripMenuItemAddBook_MDA = new ToolStripMenuItem();
         toolStripMenuItemEditBook_MDA = new ToolStripMenuItem();
+        toolStripSeparatorBookActions_MDA = new ToolStripSeparator();
+        toolStripMenuItemBookStatistics_MDA = new ToolStripMenuItem();
         dataGridViewBooks_MDA = new DataGridView();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
@@ -68,9 +72,12 @@ partial class FormLibrary_MDA
 
         toolStripDropDownButtonBooks_MDA.Name = "toolStripDropDownButtonBooks_MDA";
         toolStripDropDownButtonBooks_MDA.Text = "Книги";
-        toolStripDropDownButtonBooks_MDA.ToolTipText = "Добавить или изменить книгу";
+        toolStripDropDownButtonBooks_MDA.ToolTipText = "Действия с каталогом книг";
         toolStripDropDownButtonBooks_MDA.DropDownItems.AddRange([
-            toolStripMenuItemAddBook_MDA, toolStripMenuItemEditBook_MDA]);
+            toolStripMenuItemAddBook_MDA,
+            toolStripMenuItemEditBook_MDA,
+            toolStripSeparatorBookActions_MDA,
+            toolStripMenuItemBookStatistics_MDA]);
         toolStripDropDownButtonBooks_MDA.DropDownOpening += BookActions_DropDownOpening;
 
         toolStripMenuItemAddBook_MDA.Name = "toolStripMenuItemAddBook_MDA";
@@ -80,6 +87,11 @@ partial class FormLibrary_MDA
         toolStripMenuItemEditBook_MDA.Name = "toolStripMenuItemEditBook_MDA";
         toolStripMenuItemEditBook_MDA.Text = "Редактировать";
         toolStripMenuItemEditBook_MDA.Click += EditBook_Click;
+
+        toolStripSeparatorBookActions_MDA.Name = "toolStripSeparatorBookActions_MDA";
+        toolStripMenuItemBookStatistics_MDA.Name = "toolStripMenuItemBookStatistics_MDA";
+        toolStripMenuItemBookStatistics_MDA.Text = "Статистика";
+        toolStripMenuItemBookStatistics_MDA.Click += ShowBookStatistics_Click;
 
         dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
         dataGridViewBooks_MDA.AccessibleName = "Каталог книг";

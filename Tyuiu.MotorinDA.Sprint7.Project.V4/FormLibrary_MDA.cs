@@ -149,6 +149,30 @@ public partial class FormLibrary_MDA : Form
         }
     }
 
+    private void ShowBookStatistics_Click(object? sender, EventArgs e)
+    {
+        BookStatistics statistics;
+        try
+        {
+            statistics = BookStatistics.Calculate(books);
+        }
+        catch (OverflowException)
+        {
+            MessageBox.Show(this, "Общая стоимость превышает допустимый диапазон.",
+                "Статистика каталога", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        string message = statistics.Count == 0
+            ? "В каталоге пока нет книг."
+            : $"Книг: {statistics.Count}\n" +
+              $"Общая стоимость: {statistics.TotalPrice:N2}\n" +
+              $"Средняя цена: {statistics.AveragePrice:N2}\n" +
+              $"Минимальная цена: {statistics.MinimumPrice:N2}\n" +
+              $"Максимальная цена: {statistics.MaximumPrice:N2}";
+        MessageBox.Show(this, message, "Статистика каталога", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
     private void BookActions_DropDownOpening(object? sender, EventArgs e)
     {
         toolStripMenuItemEditBook_MDA.Enabled = dataGridViewBooks_MDA.CurrentRow?.DataBoundItem is Book;
