@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tyuiu.MotorinDA.Sprint7.Pro
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tyuiu.MotorinDA.Sprint7.Project.V4.Lib", "Tyuiu.MotorinDA.Sprint7.Project.V4.Lib\Tyuiu.MotorinDA.Sprint7.Project.V4.Lib.csproj", "{983EE909-AE72-4DA9-B8FB-0A9610595F08}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tyuiu.MotorinDA.Sprint7.Project.V4.Test", "Tyuiu.MotorinDA.Sprint7.Project.V4.Test\Tyuiu.MotorinDA.Sprint7.Project.V4.Test.csproj", "{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,6 +45,18 @@ Global
 		{983EE909-AE72-4DA9-B8FB-0A9610595F08}.Release|x64.Build.0 = Release|Any CPU
 		{983EE909-AE72-4DA9-B8FB-0A9610595F08}.Release|x86.ActiveCfg = Release|Any CPU
 		{983EE909-AE72-4DA9-B8FB-0A9610595F08}.Release|x86.Build.0 = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|x64.Build.0 = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Debug|x86.Build.0 = Debug|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|x64.ActiveCfg = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|x64.Build.0 = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|x86.ActiveCfg = Release|Any CPU
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -50,6 +64,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{5E670C94-11B0-4D94-98DA-0DF570BA1A85} = {B65BE52F-5AA3-592E-57F5-1AB8CCFAC388}
 		{983EE909-AE72-4DA9-B8FB-0A9610595F08} = {B65BE52F-5AA3-592E-57F5-1AB8CCFAC388}
+		{7845D16B-FC6D-47EB-AFDE-E8BAD1BC4D5E} = {B65BE52F-5AA3-592E-57F5-1AB8CCFAC388}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {EAD67E16-571C-4849-8F66-6553CDF8D203}
