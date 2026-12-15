@@ -2,6 +2,19 @@ namespace Tyuiu.MotorinDA.Sprint7.Project.V4;
 
 partial class FormLibrary_MDA
 {
+    private MenuStrip menuStripMain_MDA;
+    private ToolStripMenuItem toolStripMenuItemFile_MDA;
+    private ToolStripMenuItem toolStripMenuItemOpenCatalog_MDA;
+    private ToolStripMenuItem toolStripMenuItemSaveCatalog_MDA;
+    private ToolStripMenuItem toolStripMenuItemExit_MDA;
+    private ToolStripMenuItem toolStripMenuItemCatalog_MDA;
+    private ToolStripMenuItem toolStripMenuItemAddCatalogBook_MDA;
+    private ToolStripMenuItem toolStripMenuItemEditCatalogBook_MDA;
+    private ToolStripMenuItem toolStripMenuItemCatalogStatistics_MDA;
+    private ToolStripMenuItem toolStripMenuItemCatalogChart_MDA;
+    private ToolStripMenuItem toolStripMenuItemHelp_MDA;
+    private ToolStripMenuItem toolStripMenuItemUserGuide_MDA;
+    private ToolStripMenuItem toolStripMenuItemAbout_MDA;
     private ToolStrip toolStripCatalog_MDA;
     private ToolStripButton toolStripButtonOpenBooks_MDA;
     private ToolStripButton toolStripButtonSaveBooks_MDA;
@@ -25,6 +38,19 @@ partial class FormLibrary_MDA
 
     private void InitializeComponent()
     {
+        menuStripMain_MDA = new MenuStrip();
+        toolStripMenuItemFile_MDA = new ToolStripMenuItem();
+        toolStripMenuItemOpenCatalog_MDA = new ToolStripMenuItem();
+        toolStripMenuItemSaveCatalog_MDA = new ToolStripMenuItem();
+        toolStripMenuItemExit_MDA = new ToolStripMenuItem();
+        toolStripMenuItemCatalog_MDA = new ToolStripMenuItem();
+        toolStripMenuItemAddCatalogBook_MDA = new ToolStripMenuItem();
+        toolStripMenuItemEditCatalogBook_MDA = new ToolStripMenuItem();
+        toolStripMenuItemCatalogStatistics_MDA = new ToolStripMenuItem();
+        toolStripMenuItemCatalogChart_MDA = new ToolStripMenuItem();
+        toolStripMenuItemHelp_MDA = new ToolStripMenuItem();
+        toolStripMenuItemUserGuide_MDA = new ToolStripMenuItem();
+        toolStripMenuItemAbout_MDA = new ToolStripMenuItem();
         toolStripCatalog_MDA = new ToolStrip();
         toolStripButtonOpenBooks_MDA = new ToolStripButton();
         toolStripButtonSaveBooks_MDA = new ToolStripButton();
@@ -46,9 +72,77 @@ partial class FormLibrary_MDA
         columnNewEdition_MDA = new DataGridViewCheckBoxColumn();
         columnAnnotation_MDA = new DataGridViewTextBoxColumn();
         DataGridViewCellStyle priceStyle = new DataGridViewCellStyle();
+        menuStripMain_MDA.SuspendLayout();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
         SuspendLayout();
+
+        menuStripMain_MDA.Name = "menuStripMain_MDA";
+        menuStripMain_MDA.Dock = DockStyle.Top;
+        menuStripMain_MDA.Items.AddRange(new ToolStripItem[]
+        {
+            toolStripMenuItemFile_MDA, toolStripMenuItemCatalog_MDA, toolStripMenuItemHelp_MDA
+        });
+
+        toolStripMenuItemFile_MDA.Name = "toolStripMenuItemFile_MDA";
+        toolStripMenuItemFile_MDA.Text = "Файл";
+        toolStripMenuItemFile_MDA.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            toolStripMenuItemOpenCatalog_MDA, toolStripMenuItemSaveCatalog_MDA, toolStripMenuItemExit_MDA
+        });
+
+        toolStripMenuItemOpenCatalog_MDA.Name = "toolStripMenuItemOpenCatalog_MDA";
+        toolStripMenuItemOpenCatalog_MDA.Text = "Открыть CSV";
+        toolStripMenuItemOpenCatalog_MDA.Click += OpenBooks_Click;
+
+        toolStripMenuItemSaveCatalog_MDA.Name = "toolStripMenuItemSaveCatalog_MDA";
+        toolStripMenuItemSaveCatalog_MDA.Text = "Сохранить CSV";
+        toolStripMenuItemSaveCatalog_MDA.Enabled = false;
+        toolStripMenuItemSaveCatalog_MDA.Click += SaveBooks_Click;
+
+        toolStripMenuItemExit_MDA.Name = "toolStripMenuItemExit_MDA";
+        toolStripMenuItemExit_MDA.Text = "Выход";
+        toolStripMenuItemExit_MDA.Click += Exit_Click;
+
+        toolStripMenuItemCatalog_MDA.Name = "toolStripMenuItemCatalog_MDA";
+        toolStripMenuItemCatalog_MDA.Text = "Книги";
+        toolStripMenuItemCatalog_MDA.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            toolStripMenuItemAddCatalogBook_MDA, toolStripMenuItemEditCatalogBook_MDA, toolStripMenuItemCatalogStatistics_MDA, toolStripMenuItemCatalogChart_MDA
+        });
+        toolStripMenuItemCatalog_MDA.DropDownOpening += BookActions_DropDownOpening;
+
+        toolStripMenuItemAddCatalogBook_MDA.Name = "toolStripMenuItemAddCatalogBook_MDA";
+        toolStripMenuItemAddCatalogBook_MDA.Text = "Добавить";
+        toolStripMenuItemAddCatalogBook_MDA.Click += AddBook_Click;
+
+        toolStripMenuItemEditCatalogBook_MDA.Name = "toolStripMenuItemEditCatalogBook_MDA";
+        toolStripMenuItemEditCatalogBook_MDA.Text = "Редактировать";
+        toolStripMenuItemEditCatalogBook_MDA.Enabled = false;
+        toolStripMenuItemEditCatalogBook_MDA.Click += EditBook_Click;
+
+        toolStripMenuItemCatalogStatistics_MDA.Name = "toolStripMenuItemCatalogStatistics_MDA";
+        toolStripMenuItemCatalogStatistics_MDA.Text = "Статистика";
+        toolStripMenuItemCatalogStatistics_MDA.Click += ShowBookStatistics_Click;
+
+        toolStripMenuItemCatalogChart_MDA.Name = "toolStripMenuItemCatalogChart_MDA";
+        toolStripMenuItemCatalogChart_MDA.Text = "Диаграмма изданий";
+        toolStripMenuItemCatalogChart_MDA.Click += ShowEditionChart_Click;
+
+        toolStripMenuItemHelp_MDA.Name = "toolStripMenuItemHelp_MDA";
+        toolStripMenuItemHelp_MDA.Text = "Справка";
+        toolStripMenuItemHelp_MDA.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            toolStripMenuItemUserGuide_MDA, toolStripMenuItemAbout_MDA
+        });
+
+        toolStripMenuItemUserGuide_MDA.Name = "toolStripMenuItemUserGuide_MDA";
+        toolStripMenuItemUserGuide_MDA.Text = "Руководство пользователя";
+        toolStripMenuItemUserGuide_MDA.Click += ShowUserGuide_Click;
+
+        toolStripMenuItemAbout_MDA.Name = "toolStripMenuItemAbout_MDA";
+        toolStripMenuItemAbout_MDA.Text = "О программе";
+        toolStripMenuItemAbout_MDA.Click += ShowAbout_Click;
 
         toolStripCatalog_MDA.Name = "toolStripCatalog_MDA";
         toolStripCatalog_MDA.GripStyle = ToolStripGripStyle.Hidden;
@@ -192,6 +286,10 @@ partial class FormLibrary_MDA
         MinimumSize = new Size(560, 360);
         Controls.Add(dataGridViewBooks_MDA);
         Controls.Add(toolStripCatalog_MDA);
+        Controls.Add(menuStripMain_MDA);
+        MainMenuStrip = menuStripMain_MDA;
+        menuStripMain_MDA.ResumeLayout(false);
+        menuStripMain_MDA.PerformLayout();
         toolStripCatalog_MDA.ResumeLayout(false);
         toolStripCatalog_MDA.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).EndInit();

@@ -98,6 +98,7 @@ public partial class FormLibrary_MDA : Form
             hasUnsavedChanges = true;
             RefreshBookGrid();
             toolStripButtonSaveBooks_MDA.Enabled = true;
+            toolStripMenuItemSaveCatalog_MDA.Enabled = true;
         }
     }
 
@@ -151,7 +152,9 @@ public partial class FormLibrary_MDA : Form
 
     private void BookActions_DropDownOpening(object? sender, EventArgs e)
     {
-        toolStripMenuItemEditBook_MDA.Enabled = dataGridViewBooks_MDA.CurrentRow?.DataBoundItem is Book;
+        bool hasSelectedBook = dataGridViewBooks_MDA.CurrentRow?.DataBoundItem is Book;
+        toolStripMenuItemEditBook_MDA.Enabled = hasSelectedBook;
+        toolStripMenuItemEditCatalogBook_MDA.Enabled = hasSelectedBook;
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -169,6 +172,28 @@ public partial class FormLibrary_MDA : Form
         return MessageBox.Show(this, "В каталоге есть несохранённые изменения. Продолжить без сохранения?",
             "Несохранённые изменения", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
             == DialogResult.Yes;
+    }
+
+    private void Exit_Click(object? sender, EventArgs e)
+    {
+        Close();
+    }
+
+    private void ShowAbout_Click(object? sender, EventArgs e)
+    {
+        MessageBox.Show(this, "Библиотека — каталог книг на Windows Forms.\nСпринт 7, вариант 4.\nАвтор: Моторин Д. А.",
+            "О программе", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void ShowUserGuide_Click(object? sender, EventArgs e)
+    {
+        const string guide =
+            "Откройте каталог через «Файл → Открыть CSV» или начните с пустой таблицы.\n\n" +
+            "Через меню «Книги» можно добавить запись или отредактировать выбранную строку.\n\n" +
+            "Поле поиска выбирает книги по названию или автору. Нажмите заголовок столбца для сортировки. " +
+            "Кнопка «Только новые издания» включает фильтр.\n\n" +
+            "Статистика и диаграмма учитывают весь каталог. «Файл → Сохранить CSV» сохраняет все книги.";
+        MessageBox.Show(this, guide, "Руководство пользователя", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     private void OpenBooks_Click(object? sender, EventArgs e)
@@ -195,6 +220,7 @@ public partial class FormLibrary_MDA : Form
             hasUnsavedChanges = false;
             RefreshBookGrid();
             toolStripButtonSaveBooks_MDA.Enabled = true;
+            toolStripMenuItemSaveCatalog_MDA.Enabled = true;
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException)
         {
