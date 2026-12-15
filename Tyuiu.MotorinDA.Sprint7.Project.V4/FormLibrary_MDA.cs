@@ -149,6 +149,13 @@ public partial class FormLibrary_MDA : Form
         }
     }
 
+    private void ShowEditionChart_Click(object? sender, EventArgs e)
+    {
+        int newEditions = books.Count(book => book.IsNewEdition);
+        using var formEditionChart_MDA = new FormEditionChart_MDA(newEditions, books.Count - newEditions);
+        formEditionChart_MDA.ShowDialog(this);
+    }
+
     private void ShowBookStatistics_Click(object? sender, EventArgs e)
     {
         BookStatistics statistics;
