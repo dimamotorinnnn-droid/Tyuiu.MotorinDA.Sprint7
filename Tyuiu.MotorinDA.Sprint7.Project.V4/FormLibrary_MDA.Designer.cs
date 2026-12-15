@@ -15,6 +15,13 @@ partial class FormLibrary_MDA
     private ToolStripMenuItem toolStripMenuItemBookStatistics_MDA;
     private ToolStripMenuItem toolStripMenuItemEditionChart_MDA;
     private DataGridView dataGridViewBooks_MDA;
+    private DataGridViewTextBoxColumn columnId_MDA;
+    private DataGridViewTextBoxColumn columnAuthor_MDA;
+    private DataGridViewTextBoxColumn columnTitle_MDA;
+    private DataGridViewTextBoxColumn columnPublicationYear_MDA;
+    private DataGridViewTextBoxColumn columnPrice_MDA;
+    private DataGridViewCheckBoxColumn columnNewEdition_MDA;
+    private DataGridViewTextBoxColumn columnAnnotation_MDA;
 
     private void InitializeComponent()
     {
@@ -31,6 +38,14 @@ partial class FormLibrary_MDA
         toolStripMenuItemBookStatistics_MDA = new ToolStripMenuItem();
         toolStripMenuItemEditionChart_MDA = new ToolStripMenuItem();
         dataGridViewBooks_MDA = new DataGridView();
+        columnId_MDA = new DataGridViewTextBoxColumn();
+        columnAuthor_MDA = new DataGridViewTextBoxColumn();
+        columnTitle_MDA = new DataGridViewTextBoxColumn();
+        columnPublicationYear_MDA = new DataGridViewTextBoxColumn();
+        columnPrice_MDA = new DataGridViewTextBoxColumn();
+        columnNewEdition_MDA = new DataGridViewCheckBoxColumn();
+        columnAnnotation_MDA = new DataGridViewTextBoxColumn();
+        DataGridViewCellStyle priceStyle = new DataGridViewCellStyle();
         toolStripCatalog_MDA.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MDA).BeginInit();
         SuspendLayout();
@@ -38,13 +53,14 @@ partial class FormLibrary_MDA
         toolStripCatalog_MDA.Name = "toolStripCatalog_MDA";
         toolStripCatalog_MDA.GripStyle = ToolStripGripStyle.Hidden;
         toolStripCatalog_MDA.Dock = DockStyle.Top;
-        toolStripCatalog_MDA.Items.AddRange([
+        toolStripCatalog_MDA.Items.AddRange(new ToolStripItem[]
+        {
             toolStripButtonOpenBooks_MDA,
             toolStripButtonSaveBooks_MDA,
             toolStripDropDownButtonBooks_MDA,
             toolStripLabelSearchBooks_MDA,
             toolStripTextBoxSearchBooks_MDA,
-            toolStripButtonNewEditionsOnly_MDA]);
+            toolStripButtonNewEditionsOnly_MDA});
 
         toolStripButtonOpenBooks_MDA.Name = "toolStripButtonOpenBooks_MDA";
         toolStripButtonOpenBooks_MDA.Text = "Открыть CSV";
@@ -75,12 +91,13 @@ partial class FormLibrary_MDA
         toolStripDropDownButtonBooks_MDA.Name = "toolStripDropDownButtonBooks_MDA";
         toolStripDropDownButtonBooks_MDA.Text = "Книги";
         toolStripDropDownButtonBooks_MDA.ToolTipText = "Действия с каталогом книг";
-        toolStripDropDownButtonBooks_MDA.DropDownItems.AddRange([
+        toolStripDropDownButtonBooks_MDA.DropDownItems.AddRange(new ToolStripItem[]
+        {
             toolStripMenuItemAddBook_MDA,
             toolStripMenuItemEditBook_MDA,
             toolStripSeparatorBookActions_MDA,
             toolStripMenuItemBookStatistics_MDA,
-            toolStripMenuItemEditionChart_MDA]);
+            toolStripMenuItemEditionChart_MDA});
         toolStripDropDownButtonBooks_MDA.DropDownOpening += BookActions_DropDownOpening;
 
         toolStripMenuItemAddBook_MDA.Name = "toolStripMenuItemAddBook_MDA";
@@ -100,6 +117,61 @@ partial class FormLibrary_MDA
         toolStripMenuItemEditionChart_MDA.Text = "Диаграмма изданий";
         toolStripMenuItemEditionChart_MDA.Click += ShowEditionChart_Click;
 
+        columnId_MDA.Name = "columnId_MDA";
+        columnId_MDA.DataPropertyName = "Id";
+        columnId_MDA.HeaderText = "Код";
+        columnId_MDA.FillWeight = 45F;
+        columnId_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        columnAuthor_MDA.Name = "columnAuthor_MDA";
+        columnAuthor_MDA.DataPropertyName = "Author";
+        columnAuthor_MDA.HeaderText = "Автор";
+        columnAuthor_MDA.FillWeight = 90F;
+        columnAuthor_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        columnTitle_MDA.Name = "columnTitle_MDA";
+        columnTitle_MDA.DataPropertyName = "Title";
+        columnTitle_MDA.HeaderText = "Название";
+        columnTitle_MDA.FillWeight = 130F;
+        columnTitle_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        columnPublicationYear_MDA.Name = "columnPublicationYear_MDA";
+        columnPublicationYear_MDA.DataPropertyName = "PublicationYear";
+        columnPublicationYear_MDA.HeaderText = "Год";
+        columnPublicationYear_MDA.FillWeight = 45F;
+        columnPublicationYear_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        columnPrice_MDA.Name = "columnPrice_MDA";
+        columnPrice_MDA.DataPropertyName = "Price";
+        columnPrice_MDA.HeaderText = "Цена";
+        columnPrice_MDA.FillWeight = 55F;
+        columnPrice_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+        priceStyle.Format = "F2";
+        columnPrice_MDA.DefaultCellStyle = priceStyle;
+
+        columnNewEdition_MDA.Name = "columnNewEdition_MDA";
+        columnNewEdition_MDA.DataPropertyName = "IsNewEdition";
+        columnNewEdition_MDA.HeaderText = "Новое издание";
+        columnNewEdition_MDA.FillWeight = 85F;
+        columnNewEdition_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        columnAnnotation_MDA.Name = "columnAnnotation_MDA";
+        columnAnnotation_MDA.DataPropertyName = "Annotation";
+        columnAnnotation_MDA.HeaderText = "Аннотация";
+        columnAnnotation_MDA.FillWeight = 150F;
+        columnAnnotation_MDA.SortMode = DataGridViewColumnSortMode.Programmatic;
+
+        dataGridViewBooks_MDA.Columns.AddRange(new DataGridViewColumn[]
+        {
+            columnId_MDA,
+            columnAuthor_MDA,
+            columnTitle_MDA,
+            columnPublicationYear_MDA,
+            columnPrice_MDA,
+            columnNewEdition_MDA,
+            columnAnnotation_MDA
+        });
+        dataGridViewBooks_MDA.ColumnHeaderMouseClick += SortBooks_ColumnHeaderMouseClick;
         dataGridViewBooks_MDA.Name = "dataGridViewBooks_MDA";
         dataGridViewBooks_MDA.AccessibleName = "Каталог книг";
         dataGridViewBooks_MDA.AllowUserToAddRows = false;

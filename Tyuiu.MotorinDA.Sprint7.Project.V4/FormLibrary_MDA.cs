@@ -13,37 +13,6 @@ public partial class FormLibrary_MDA : Form
     public FormLibrary_MDA()
     {
         InitializeComponent();
-        dataGridViewBooks_MDA.Columns.AddRange(
-            CreateBookColumn(nameof(Book.Id), "Код", 45),
-            CreateBookColumn(nameof(Book.Author), "Автор", 90),
-            CreateBookColumn(nameof(Book.Title), "Название", 130),
-            CreateBookColumn(nameof(Book.PublicationYear), "Год", 45),
-            CreateBookColumn(nameof(Book.Price), "Цена", 55, "F2"),
-            new DataGridViewCheckBoxColumn
-            {
-                Name = "columnNewEdition_MDA",
-                DataPropertyName = nameof(Book.IsNewEdition),
-                HeaderText = "Новое издание",
-                SortMode = DataGridViewColumnSortMode.Programmatic,
-                FillWeight = 85
-            },
-            CreateBookColumn(nameof(Book.Annotation), "Аннотация", 150));
-        dataGridViewBooks_MDA.DataSource = books;
-        dataGridViewBooks_MDA.ColumnHeaderMouseClick += SortBooks_ColumnHeaderMouseClick;
-    }
-
-    private static DataGridViewTextBoxColumn CreateBookColumn(
-        string property, string title, float weight, string? format = null)
-    {
-        return new DataGridViewTextBoxColumn
-        {
-            Name = $"column{property}_MDA",
-            DataPropertyName = property,
-            HeaderText = title,
-            FillWeight = weight,
-            SortMode = DataGridViewColumnSortMode.Programmatic,
-            DefaultCellStyle = new DataGridViewCellStyle { Format = format ?? string.Empty }
-        };
     }
 
     private void BookViewOptions_Changed(object? sender, EventArgs e)

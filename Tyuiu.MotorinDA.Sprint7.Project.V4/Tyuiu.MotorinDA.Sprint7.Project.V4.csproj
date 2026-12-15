@@ -4,6 +4,13 @@
     <ProjectReference Include="..\Tyuiu.MotorinDA.Sprint7.Project.V4.Lib\Tyuiu.MotorinDA.Sprint7.Project.V4.Lib.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="FormLibrary_MDA.cs" SubType="Form" />
+    <Compile Update="FormLibrary_MDA.Designer.cs" DependentUpon="FormLibrary_MDA.cs" />
+    <Compile Update="FormBookEditor_MDA.cs" SubType="Form" />
+    <Compile Update="FormBookEditor_MDA.Designer.cs" DependentUpon="FormBookEditor_MDA.cs" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
