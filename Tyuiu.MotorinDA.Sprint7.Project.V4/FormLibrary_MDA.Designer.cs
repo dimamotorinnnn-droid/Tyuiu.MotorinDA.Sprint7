@@ -3,6 +3,7 @@ namespace Tyuiu.MotorinDA.Sprint7.Project.V4;
 partial class FormLibrary_MDA
 {
     private MenuStrip menuStripMain_MDA;
+    private ToolStripMenuItem toolStripMenuItemCirculation_MDA;
     private ToolStripMenuItem toolStripMenuItemFile_MDA;
     private ToolStripMenuItem toolStripMenuItemOpenCatalog_MDA;
     private ToolStripMenuItem toolStripMenuItemSaveCatalog_MDA;
@@ -39,6 +40,7 @@ partial class FormLibrary_MDA
     private void InitializeComponent()
     {
         menuStripMain_MDA = new MenuStrip();
+        toolStripMenuItemCirculation_MDA = new ToolStripMenuItem();
         toolStripMenuItemFile_MDA = new ToolStripMenuItem();
         toolStripMenuItemOpenCatalog_MDA = new ToolStripMenuItem();
         toolStripMenuItemSaveCatalog_MDA = new ToolStripMenuItem();
@@ -81,7 +83,7 @@ partial class FormLibrary_MDA
         menuStripMain_MDA.Dock = DockStyle.Top;
         menuStripMain_MDA.Items.AddRange(new ToolStripItem[]
         {
-            toolStripMenuItemFile_MDA, toolStripMenuItemCatalog_MDA, toolStripMenuItemHelp_MDA
+            toolStripMenuItemFile_MDA, toolStripMenuItemCatalog_MDA, toolStripMenuItemCirculation_MDA, toolStripMenuItemHelp_MDA
         });
 
         toolStripMenuItemFile_MDA.Name = "toolStripMenuItemFile_MDA";
@@ -128,6 +130,10 @@ partial class FormLibrary_MDA
         toolStripMenuItemCatalogChart_MDA.Name = "toolStripMenuItemCatalogChart_MDA";
         toolStripMenuItemCatalogChart_MDA.Text = "Диаграмма изданий";
         toolStripMenuItemCatalogChart_MDA.Click += ShowEditionChart_Click;
+
+        toolStripMenuItemCirculation_MDA.Name = "toolStripMenuItemCirculation_MDA";
+        toolStripMenuItemCirculation_MDA.Text = "Читатели и выдачи";
+        toolStripMenuItemCirculation_MDA.Click += ShowCirculation_Click;
 
         toolStripMenuItemHelp_MDA.Name = "toolStripMenuItemHelp_MDA";
         toolStripMenuItemHelp_MDA.Text = "Справка";

@@ -6,12 +6,14 @@ public partial class FormLibrary_MDA : Form
 {
     private const string CsvFilter = "Файлы CSV (*.csv)|*.csv";
     private List<Book> books = [];
+    private LibraryJournal journal;
     private DataGridViewColumn? sortedColumn;
     private SortOrder sortOrder;
     private bool hasUnsavedChanges;
 
     public FormLibrary_MDA()
     {
+        journal = new LibraryJournal(books);
         InitializeComponent();
     }
 
@@ -159,7 +161,7 @@ public partial class FormLibrary_MDA : Form
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
-        if (hasUnsavedChanges && e.CloseReason == CloseReason.UserClosing && !ConfirmDiscardChanges())
+        if ((hasUnsavedChanges || journal.HasUnsavedChanges) && e.CloseReason == CloseReason.UserClosing && !ConfirmDiscardChanges())
         {
             e.Cancel = true;
         }
@@ -169,7 +171,7 @@ public partial class FormLibrary_MDA : Form
 
     private bool ConfirmDiscardChanges()
     {
-        return MessageBox.Show(this, "В каталоге есть несохранённые изменения. Продолжить без сохранения?",
+        return MessageBox.Show(this, "Есть несохранённые изменения в каталоге или журнале выдач. Продолжить без сохранения?",
             "Несохранённые изменения", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2)
             == DialogResult.Yes;
     }
@@ -192,13 +194,20 @@ public partial class FormLibrary_MDA : Form
             "Через меню «Книги» можно добавить запись или отредактировать выбранную строку.\n\n" +
             "Поле поиска выбирает книги по названию или автору. Нажмите заголовок столбца для сортировки. " +
             "Кнопка «Только новые издания» включает фильтр.\n\n" +
-            "Статистика и диаграмма учитывают весь каталог. «Файл → Сохранить CSV» сохраняет все книги.";
+            "Статистика и диаграмма учитывают весь каталог. «Файл → Сохранить CSV» сохраняет все книги.\n\n" +
+            "Меню «Читатели и выдачи» открывает журнал. Сохраните его в отдельный CSV и открывайте вместе с соответствующим каталогом книг.";
         MessageBox.Show(this, guide, "Руководство пользователя", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    private void ShowCirculation_Click(object? sender, EventArgs e)
+    {
+        using var formCirculation_MDA = new FormCirculation_MDA(books, journal);
+        formCirculation_MDA.ShowDialog(this);
     }
 
     private void OpenBooks_Click(object? sender, EventArgs e)
     {
-        if (hasUnsavedChanges && !ConfirmDiscardChanges())
+        if ((hasUnsavedChanges || journal.HasUnsavedChanges) && !ConfirmDiscardChanges())
         {
             return;
         }
@@ -217,6 +226,7 @@ public partial class FormLibrary_MDA : Form
         try
         {
             books = BookCsvStore.Load(openFileDialogBooks_MDA.FileName);
+            journal = new LibraryJournal(books);
             hasUnsavedChanges = false;
             RefreshBookGrid();
             toolStripButtonSaveBooks_MDA.Enabled = true;

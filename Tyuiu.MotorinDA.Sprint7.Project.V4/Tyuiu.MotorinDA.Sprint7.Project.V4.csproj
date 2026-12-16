@@ -9,6 +9,8 @@
     <Compile Update="FormLibrary_MDA.Designer.cs" DependentUpon="FormLibrary_MDA.cs" />
     <Compile Update="FormBookEditor_MDA.cs" SubType="Form" />
     <Compile Update="FormBookEditor_MDA.Designer.cs" DependentUpon="FormBookEditor_MDA.cs" />
+    <Compile Update="FormCirculation_MDA.cs" SubType="Form" />
+    <Compile Update="FormCirculation_MDA.Designer.cs" DependentUpon="FormCirculation_MDA.cs" />
   </ItemGroup>
 
   <PropertyGroup>
